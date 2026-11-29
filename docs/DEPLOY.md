@@ -1,5 +1,5 @@
 # Публикация
-> Проект: **À la Carte — лендинг (alacarte.uz)** · репозиторий chefstock/alacarte-landing · версия 0.5.4
+> Проект: **À la Carte — лендинг (alacarte.uz)** · репозиторий chefstock/alacarte-landing · версия 0.5.5
 
 1. Изменение проверяется локально: открыть `index.html` в браузере.
 2. Номер версии — в комментарии в начале файла и в `CONFIG.version`; запись в CHANGELOG.md.

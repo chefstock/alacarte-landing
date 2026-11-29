@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- À la Carte — лендинг v0.5.4 (реалистичные пропорции устройств) -->
+<!-- À la Carte — лендинг v0.5.5 (телефоны — iPhone 15 Pro Max) -->
 <title>A la Carte — цифровое меню, планшеты для зала и кухонный экран</title>
 <meta name="description" content="A la Carte объединяет QR-меню для гостей, меню на планшетах, кухонный экран и панель управления рестораном. 14 дней бесплатно после регистрации.">
 <meta name="robots" content="index, follow">
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
 <style>
-/* ── Дизайн-система A la Carte · лендинг v0.5.4 ─────────────────────────────
+/* ── Дизайн-система A la Carte · лендинг v0.5.5 ─────────────────────────────
    Основа: белый, светло-серый, графит. Фирменные цвета взяты из прежнего
    лендинга: графит #1A2332, синий #3A7EC8, зелёный #2D9E72, фон #E8EBF2.
    Синий для текста затемнён до #2D69AE, чтобы держать контраст 4.5:1. */
@@ -626,9 +626,24 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
 /* ══ v0.5.4: устройства в настоящих пропорциях ══
    Экран рисуется в проектном размере (как на компьютере) и уменьшается целиком, как скриншот. */
 .dfit{position:relative;width:100%;overflow:hidden;background:#FAFBFD}
-.phone .dfit{border-radius:34px}.tablet .dfit{border-radius:18px}.monitor .dfit{border-radius:12px}.laptop .dfit{border-radius:10px 10px 0 0}
+.tablet .dfit{border-radius:18px}.monitor .dfit{border-radius:12px}.laptop .dfit{border-radius:10px 10px 0 0}
 .dfit>.scr{position:absolute!important;left:0;top:0;transform-origin:0 0;border-radius:0!important;aspect-ratio:auto!important;min-height:0!important;max-width:none!important}
-@media (max-width:600px){.phone .dfit{border-radius:26px}.phone{border-radius:34px;padding:8px}.phone .notch{width:30%;height:18px;top:7px}}
+
+/* ══ v0.5.5: телефон = iPhone 15 Pro Max ══
+   Экран 430×932 (9:19,5), Dynamic Island, тонкая рамка, титановый корпус, боковые кнопки.
+   Размеры — в долях ширины телефона, поэтому одинаково на любом экране. */
+.phone{container-type:inline-size;background:#0B0B0D;padding:0;border-radius:17% / 8%;
+  box-shadow:inset 0 0 0 1.5px #8E8F94,inset 0 0 0 3px #4A4B50,inset 0 0 0 4px #1A1A1D,var(--sh-dev)}
+.phone .dfit{margin:4.2cqw;width:auto;border-radius:12.6cqw}
+.phone::before,.phone::after{content:"";position:absolute;width:1.2%;border-radius:2px}
+.phone::before{left:-1.1%;top:16%;height:25%;background:linear-gradient(180deg,#909196 0 13%,transparent 13% 27%,#909196 27% 59%,transparent 59% 68%,#909196 68% 100%)}
+.phone::after{right:-1.1%;top:26%;height:10%;background:#909196}
+.phone .notch{top:calc(4.2cqw + 2.6cqw);width:26.5cqw;height:7.6cqw;border-radius:999px;background:#000;transform:translateX(-50%);z-index:5}
+.phone .sbar{position:absolute;z-index:4;left:4.2cqw;right:4.2cqw;top:calc(4.2cqw + 3cqw);height:7cqw;display:flex;align-items:center;justify-content:space-between;padding:0 9cqw 0 11cqw;font:600 3.9cqw/1 -apple-system,'SF Pro Text','Segoe UI',Roboto,Arial,sans-serif;color:#111;pointer-events:none}
+.phone .sbar i{display:flex;align-items:center;gap:1.4cqw}
+.phone .sbar svg{height:3.3cqw;width:auto;display:block}
+/* экраны внутри шагов «Пути заказа» не наследуют шрифт подписи шага */
+.jr-step .g-st p{margin:4px 0 0;font-size:10px;line-height:1.45;color:#5c5648;max-width:none}
 </style>
 </head>
 <body>
@@ -690,7 +705,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
       </div>
       <!-- телефон: гостевое QR-меню (по коду GuestMenuPage) -->
       <div class="h-phone rv-scale" data-par="-0.08" style="--d:.4s">
-        <div class="phone" data-dw="214"><div class="notch"></div><div class="scr ui g-scr">
+        <div class="phone" data-dw="214"><div class="notch"></div><div class="sbar" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 11.5 5.2 8.6a4 4 0 0 1 5.6 0zM2.6 6a7.7 7.7 0 0 1 10.8 0l-1.3 1.3a5.9 5.9 0 0 0-8.2 0zM0 3.4a11.4 11.4 0 0 1 16 0l-1.3 1.3a9.6 9.6 0 0 0-13.4 0z"/></svg><svg viewBox="0 0 27 12" fill="currentColor"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4a2 2 0 0 0 0-4z" opacity=".5"/></svg></i></div><div class="scr ui g-scr">
           <div class="g-head"><span class="g-logo">À</span><div><b>Заведение № 1</b><small>QR-меню</small></div></div>
           <div class="g-cats"><span class="on">Горячее</span><span>Салаты</span><span>Напитки</span></div>
           <div class="g-item"><i class="ph-plov"></i><div><b>Плов</b><small>Рис, баранина, морковь</small><em>55 000 сум</em></div><span class="g-add">+</span></div>
@@ -715,7 +730,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
       <div class="jr-sticky" aria-hidden="true">
         <div class="jr-frame">
           <div class="jr-scene on" data-s="0">
-            <div class="phone jr-phone" data-dw="278"><div class="notch"></div><div class="scr ui g-scr">
+            <div class="phone jr-phone" data-dw="278"><div class="notch"></div><div class="sbar" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 11.5 5.2 8.6a4 4 0 0 1 5.6 0zM2.6 6a7.7 7.7 0 0 1 10.8 0l-1.3 1.3a5.9 5.9 0 0 0-8.2 0zM0 3.4a11.4 11.4 0 0 1 16 0l-1.3 1.3a9.6 9.6 0 0 0-13.4 0z"/></svg><svg viewBox="0 0 27 12" fill="currentColor"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4a2 2 0 0 0 0-4z" opacity=".5"/></svg></i></div><div class="scr ui g-scr">
               <div class="g-head"><span class="g-logo">À</span><div><b>Заведение № 1</b><small>Выберите язык</small></div></div>
               <div class="g-langs"><span class="on">RU</span><span>UZ</span><span>EN</span><span>AR</span><span>ZH</span><span>HI</span></div>
               <div class="g-item"><i class="ph-plov"></i><div><b>Плов</b><small>Рис, баранина, морковь</small><em>55 000 сум</em></div><span class="g-add">+</span></div>
@@ -724,7 +739,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
             </div></div>
           </div>
           <div class="jr-scene" data-s="1">
-            <div class="phone jr-phone" data-dw="278"><div class="notch"></div><div class="scr ui g-scr g-status">
+            <div class="phone jr-phone" data-dw="278"><div class="notch"></div><div class="sbar" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 11.5 5.2 8.6a4 4 0 0 1 5.6 0zM2.6 6a7.7 7.7 0 0 1 10.8 0l-1.3 1.3a5.9 5.9 0 0 0-8.2 0zM0 3.4a11.4 11.4 0 0 1 16 0l-1.3 1.3a9.6 9.6 0 0 0-13.4 0z"/></svg><svg viewBox="0 0 27 12" fill="currentColor"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4a2 2 0 0 0 0-4z" opacity=".5"/></svg></i></div><div class="scr ui g-scr g-status">
               <div class="g-head"><span class="g-logo">À</span><div><b>Заведение № 1</b><small>Стол 7</small></div></div>
               <div class="g-st">
                 <div class="g-spin"></div>
@@ -782,7 +797,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
       <a class="bx bx-a rv" href="#menu">
         <div class="bx-txt"><span class="bx-k">QR-меню</span><h3>Меню на 6 языках.<br>Без приложений.</h3></div>
         <div class="bx-vis" aria-hidden="true">
-          <div class="phone bx-phone" data-dw="238"><div class="notch"></div><div class="scr ui g-scr">
+          <div class="phone bx-phone" data-dw="238"><div class="notch"></div><div class="sbar" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 11.5 5.2 8.6a4 4 0 0 1 5.6 0zM2.6 6a7.7 7.7 0 0 1 10.8 0l-1.3 1.3a5.9 5.9 0 0 0-8.2 0zM0 3.4a11.4 11.4 0 0 1 16 0l-1.3 1.3a9.6 9.6 0 0 0-13.4 0z"/></svg><svg viewBox="0 0 27 12" fill="currentColor"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4a2 2 0 0 0 0-4z" opacity=".5"/></svg></i></div><div class="scr ui g-scr">
             <div class="g-head"><span class="g-logo">À</span><div><b>Restaurant № 1</b><small>English</small></div></div>
             <div class="g-langs"><span>RU</span><span>UZ</span><span class="on">EN</span><span>AR</span><span>ZH</span><span>HI</span></div>
             <div class="g-item"><i class="ph-plov"></i><div><b>Plov</b><small>Rice, lamb, carrots</small><em>55 000 UZS</em></div><span class="g-add">+</span></div>
@@ -843,7 +858,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
       <div class="demo-wrap rv-scale" style="--d:.1s">
         <span class="demo-label">Интерактивный пример — не реальное заведение</span>
         <div class="phone demo" data-dw="324" role="region" aria-label="Пример гостевого меню">
-          <div class="notch" aria-hidden="true"></div>
+          <div class="notch" aria-hidden="true"></div><div class="sbar" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 11.5 5.2 8.6a4 4 0 0 1 5.6 0zM2.6 6a7.7 7.7 0 0 1 10.8 0l-1.3 1.3a5.9 5.9 0 0 0-8.2 0zM0 3.4a11.4 11.4 0 0 1 16 0l-1.3 1.3a9.6 9.6 0 0 0-13.4 0z"/></svg><svg viewBox="0 0 27 12" fill="currentColor"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4a2 2 0 0 0 0-4z" opacity=".5"/></svg></i></div>
           <div class="scr ui">
             <div class="demo-top"><div class="nm">Заведение № 1</div><div class="langs" id="dLangs" role="group" aria-label="Язык меню в примере"></div></div>
             <div class="chips" id="dCats" role="group" aria-label="Категории"></div>
@@ -968,7 +983,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
     </div>
     <div class="split" style="margin-top:56px">
       <div class="rv-scale" style="--d:.1s;display:flex;justify-content:center">
-        <div class="phone" data-dw="286" style="width:min(100%,320px)" aria-hidden="true"><div class="notch"></div><div class="scr ui" style="background:var(--gray)">
+        <div class="phone" data-dw="286" style="width:min(100%,320px)" aria-hidden="true"><div class="notch"></div><div class="sbar" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 11.5 5.2 8.6a4 4 0 0 1 5.6 0zM2.6 6a7.7 7.7 0 0 1 10.8 0l-1.3 1.3a5.9 5.9 0 0 0-8.2 0zM0 3.4a11.4 11.4 0 0 1 16 0l-1.3 1.3a9.6 9.6 0 0 0-13.4 0z"/></svg><svg viewBox="0 0 27 12" fill="currentColor"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4a2 2 0 0 0 0-4z" opacity=".5"/></svg></i></div><div class="scr ui" style="background:var(--gray)">
           <div style="padding:44px 14px 14px;display:flex;flex-direction:column;gap:10px">
             <div class="mk-hero ph-plov"></div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:15px">Плов</b><span class="tag">Хит</span></div>
@@ -1104,7 +1119,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
    доступ к данным ограничивается политиками RLS на сервере.
    ════════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: '0.5.4',
+  version: '0.5.5',
   adminUrl: 'https://menu.alacarte.uz/admin',
   supabaseUrl: 'https://uobzoecvbwjwxqerwltl.supabase.co',
   supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVvYnpvZWN2Yndqd3hxZXJ3bHRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2NTY4MjYsImV4cCI6MjA5MDIzMjgyNn0.mhg7OX4d9cF68umseICRmQQdgMboTaE1YUwCrO83tOw',
