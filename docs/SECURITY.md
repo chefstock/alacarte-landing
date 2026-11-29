@@ -1,5 +1,5 @@
 # Безопасность
-> Проект: **À la Carte — лендинг (alacarte.uz)** · репозиторий chefstock/alacarte-landing · версия 0.5.2
+> Проект: **À la Carte — лендинг (alacarte.uz)** · репозиторий chefstock/alacarte-landing · версия 0.5.4
 
 - В коде только публичный anon-ключ Supabase (доступ ограничен RLS). Секретных ключей в репозитории нет.
 - Пользовательский ввод выводится через textContent, без innerHTML.

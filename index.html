@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- À la Carte — лендинг v0.5.2 (заявки через Telegram, телефон) -->
+<!-- À la Carte — лендинг v0.5.4 (реалистичные пропорции устройств) -->
 <title>A la Carte — цифровое меню, планшеты для зала и кухонный экран</title>
 <meta name="description" content="A la Carte объединяет QR-меню для гостей, меню на планшетах, кухонный экран и панель управления рестораном. 14 дней бесплатно после регистрации.">
 <meta name="robots" content="index, follow">
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
 <style>
-/* ── Дизайн-система A la Carte · лендинг v0.5.2 ─────────────────────────────
+/* ── Дизайн-система A la Carte · лендинг v0.5.4 ─────────────────────────────
    Основа: белый, светло-серый, графит. Фирменные цвета взяты из прежнего
    лендинга: графит #1A2332, синий #3A7EC8, зелёный #2D9E72, фон #E8EBF2.
    Синий для текста затемнён до #2D69AE, чтобы держать контраст 4.5:1. */
@@ -153,6 +153,7 @@ section{padding-block:clamp(88px,11vw,150px)}
 .laptop{position:relative}
 .laptop .lid{background:#0E131C;border-radius:20px 20px 0 0;padding:12px 12px 0}
 .laptop .scr{background:#FAFBFD;border-radius:10px 10px 0 0;overflow:hidden;aspect-ratio:16/10;display:flex}
+#restaurants{overflow-x:clip}
 .laptop .base{height:16px;margin:0 -5%;background:linear-gradient(#D3D8E2,#AEB6C4);border-radius:0 0 18px 18px;box-shadow:var(--sh-dev)}
 .monitor{background:#0B0F16;border-radius:22px;padding:12px;box-shadow:0 50px 90px -30px rgba(0,0,0,.7)}
 .monitor .scr{background:#F2F4F8;border-radius:12px;overflow:hidden}
@@ -252,7 +253,7 @@ button.chip{cursor:pointer}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,6vw,90px);align-items:center;margin-top:64px}
 .split.rev{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 .split.rev .split-txt{order:2}
-@media (max-width:900px){.split,.split.rev{grid-template-columns:1fr}.split.rev .split-txt{order:0}}
+@media (max-width:900px){.split,.split.rev{grid-template-columns:minmax(0,1fr)}.split.rev .split-txt{order:0}}
 .feats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .feats li{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
 .feats li:last-child{border-bottom:1px solid var(--line)}
@@ -328,7 +329,6 @@ button.chip{cursor:pointer}
 .kcard .go:hover{background:#26324A}
 .kcard.done{opacity:.55}
 .kcard.leaving{opacity:0;transform:translateX(24px)}
-@media (max-width:600px){.kds{grid-template-columns:1fr}}
 
 /* админ-панель */
 .adm{display:flex;width:100%;font-family:var(--head);font-size:11px}
@@ -452,13 +452,6 @@ button.chip{cursor:pointer}
   .hero-phone{position:relative;right:auto;bottom:auto;width:170px;margin:-90px 4px 0 auto}
   .stage{padding-bottom:40px}
   .tablet{border-radius:22px;padding:9px}
-  .tablet .scr{aspect-ratio:auto;min-height:260px}
-  .wbody{grid-template-columns:1fr}
-  .laptop .scr{aspect-ratio:auto;min-height:300px}
-  .adm{flex-direction:column}
-  .adm-side{flex:0 0 auto;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}
-  .adm-side .grp,.adm-side button[disabled]{display:none}
-  .tr{grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,.8fr) minmax(0,.7fr)}
 }
 
 /* ══ v0.5: экраны продукта по коду À la Carte ══ */
@@ -518,7 +511,7 @@ button.chip{cursor:pointer}
 .h-tab .tablet .scr{aspect-ratio:16/10.4}
 .h-phone{position:absolute;right:max(24px,calc(50% - 520px));bottom:-10px;width:clamp(150px,22vw,240px);will-change:transform}
 .h-phone .g-scr{aspect-ratio:9/19}
-@media (max-width:600px){.h-phone{position:relative;right:auto;bottom:auto;width:170px;margin:-110px 8px 0 auto}.h-tab .tablet .scr,.jr-tab .scr{aspect-ratio:auto;min-height:0}.t-meta{display:none}.t-grid{gap:6px;padding:8px}.t-card{font-size:9.5px}}
+@media (max-width:600px){.h-phone{position:relative;right:auto;bottom:auto;width:170px;margin:-110px 8px 0 auto}}
 
 /* путь заказа: закреплённый экран */
 .journey{padding-bottom:clamp(60px,8vw,110px)}
@@ -532,6 +525,8 @@ button.chip{cursor:pointer}
 .jr-tab{width:100%}
 .jr-tab .scr{aspect-ratio:16/11}
 .jr-kds{width:100%}
+.jr-kds .scr{display:flex;flex-direction:column}
+.jr-kds .k-cols{flex:1;min-height:0}
 .jr-steps{list-style:none;margin:0;padding:0}
 .jr-step{min-height:72vh;display:flex;flex-direction:column;justify-content:center;gap:10px;opacity:.28;transition:opacity .5s}
 .jr-step.on{opacity:1}
@@ -541,7 +536,7 @@ button.chip{cursor:pointer}
 .jr-inline{display:none}
 @media (max-width:900px){
   .jr{grid-template-columns:minmax(0,1fr)}
-  .jr-inline{overflow:hidden}.qr-band{flex-wrap:wrap}
+  .jr-inline{overflow:hidden}
   .jr-sticky{display:none}
   .jr-step{min-height:0;opacity:1;padding:28px 0;border-top:1px solid var(--line)}
   .jr-inline{display:flex;justify-content:center;margin-top:16px}
@@ -627,6 +622,13 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
 .ftr ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 .ftr a{color:var(--ink2)}
 .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px}
+
+/* ══ v0.5.4: устройства в настоящих пропорциях ══
+   Экран рисуется в проектном размере (как на компьютере) и уменьшается целиком, как скриншот. */
+.dfit{position:relative;width:100%;overflow:hidden;background:#FAFBFD}
+.phone .dfit{border-radius:34px}.tablet .dfit{border-radius:18px}.monitor .dfit{border-radius:12px}.laptop .dfit{border-radius:10px 10px 0 0}
+.dfit>.scr{position:absolute!important;left:0;top:0;transform-origin:0 0;border-radius:0!important;aspect-ratio:auto!important;min-height:0!important;max-width:none!important}
+@media (max-width:600px){.phone .dfit{border-radius:26px}.phone{border-radius:34px;padding:8px}.phone .notch{width:30%;height:18px;top:7px}}
 </style>
 </head>
 <body>
@@ -673,7 +675,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
     <div class="stage2-in">
       <!-- планшет: меню на столе (по коду Flutter, светлая тема) -->
       <div class="h-tab rv-scale" data-par="0.06" style="--d:.15s">
-        <div class="tablet"><div class="scr ui t-scr">
+        <div class="tablet" data-dw="980"><div class="scr ui t-scr">
           <div class="t-top"><span class="g-logo">À</span><b>Заведение № 1</b><span class="t-meta">Стол 7 · RU</span></div>
           <div class="t-cats"><span class="on">Горячее</span><span>Салаты</span><span>Супы</span><span>Выпечка</span><span>Напитки</span></div>
           <div class="t-grid">
@@ -688,7 +690,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
       </div>
       <!-- телефон: гостевое QR-меню (по коду GuestMenuPage) -->
       <div class="h-phone rv-scale" data-par="-0.08" style="--d:.4s">
-        <div class="phone"><div class="notch"></div><div class="scr ui g-scr">
+        <div class="phone" data-dw="214"><div class="notch"></div><div class="scr ui g-scr">
           <div class="g-head"><span class="g-logo">À</span><div><b>Заведение № 1</b><small>QR-меню</small></div></div>
           <div class="g-cats"><span class="on">Горячее</span><span>Салаты</span><span>Напитки</span></div>
           <div class="g-item"><i class="ph-plov"></i><div><b>Плов</b><small>Рис, баранина, морковь</small><em>55 000 сум</em></div><span class="g-add">+</span></div>
@@ -713,7 +715,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
       <div class="jr-sticky" aria-hidden="true">
         <div class="jr-frame">
           <div class="jr-scene on" data-s="0">
-            <div class="phone jr-phone"><div class="notch"></div><div class="scr ui g-scr">
+            <div class="phone jr-phone" data-dw="278"><div class="notch"></div><div class="scr ui g-scr">
               <div class="g-head"><span class="g-logo">À</span><div><b>Заведение № 1</b><small>Выберите язык</small></div></div>
               <div class="g-langs"><span class="on">RU</span><span>UZ</span><span>EN</span><span>AR</span><span>ZH</span><span>HI</span></div>
               <div class="g-item"><i class="ph-plov"></i><div><b>Плов</b><small>Рис, баранина, морковь</small><em>55 000 сум</em></div><span class="g-add">+</span></div>
@@ -722,7 +724,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
             </div></div>
           </div>
           <div class="jr-scene" data-s="1">
-            <div class="phone jr-phone"><div class="notch"></div><div class="scr ui g-scr g-status">
+            <div class="phone jr-phone" data-dw="278"><div class="notch"></div><div class="scr ui g-scr g-status">
               <div class="g-head"><span class="g-logo">À</span><div><b>Заведение № 1</b><small>Стол 7</small></div></div>
               <div class="g-st">
                 <div class="g-spin"></div>
@@ -734,7 +736,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
             </div></div>
           </div>
           <div class="jr-scene" data-s="2">
-            <div class="tablet jr-tab"><div class="scr ui t-scr">
+            <div class="tablet jr-tab" data-dw="533"><div class="scr ui t-scr">
               <div class="qr-band"><span class="qr-dot"></span><span>QR-заказ: 1</span><span class="qr-tm">⏱ 0:42</span><span class="qr-go">Подтвердить</span></div>
               <div class="qr-body">
                 <div class="qr-card">
@@ -748,7 +750,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
             </div></div>
           </div>
           <div class="jr-scene" data-s="3">
-            <div class="monitor jr-kds"><div class="scr ui">
+            <div class="monitor jr-kds" data-dw="537"><div class="scr ui">
               <div class="k-head"><b>Кухня</b><span>12:40</span></div>
               <div class="k-cols">
                 <div class="k-col"><h4>Новый заказ · 1</h4><div class="k-card"><b>Стол 12</b><span>Овощной салат × 1</span><em>✓ Готово</em></div></div>
@@ -780,7 +782,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
       <a class="bx bx-a rv" href="#menu">
         <div class="bx-txt"><span class="bx-k">QR-меню</span><h3>Меню на 6 языках.<br>Без приложений.</h3></div>
         <div class="bx-vis" aria-hidden="true">
-          <div class="phone bx-phone"><div class="notch"></div><div class="scr ui g-scr">
+          <div class="phone bx-phone" data-dw="238"><div class="notch"></div><div class="scr ui g-scr">
             <div class="g-head"><span class="g-logo">À</span><div><b>Restaurant № 1</b><small>English</small></div></div>
             <div class="g-langs"><span>RU</span><span>UZ</span><span class="on">EN</span><span>AR</span><span>ZH</span><span>HI</span></div>
             <div class="g-item"><i class="ph-plov"></i><div><b>Plov</b><small>Rice, lamb, carrots</small><em>55 000 UZS</em></div><span class="g-add">+</span></div>
@@ -840,7 +842,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
       </div>
       <div class="demo-wrap rv-scale" style="--d:.1s">
         <span class="demo-label">Интерактивный пример — не реальное заведение</span>
-        <div class="phone demo" role="region" aria-label="Пример гостевого меню">
+        <div class="phone demo" data-dw="324" role="region" aria-label="Пример гостевого меню">
           <div class="notch" aria-hidden="true"></div>
           <div class="scr ui">
             <div class="demo-top"><div class="nm">Заведение № 1</div><div class="langs" id="dLangs" role="group" aria-label="Язык меню в примере"></div></div>
@@ -869,7 +871,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
     </div>
     <div class="split rev">
       <div class="rv-scale" style="--d:.1s">
-        <div class="tablet" role="region" aria-label="Пример панели официанта">
+        <div class="tablet" data-dw="510" role="region" aria-label="Пример панели официанта">
           <div class="scr ui">
             <div class="wtabs" id="wTabs" role="tablist" aria-label="Разделы панели официанта"></div>
             <div class="wbody" id="wBody" role="tabpanel"></div>
@@ -899,7 +901,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
       <p class="sub rv" style="--d:.12s">KDS (kitchen display system) открывается в браузере на мониторе или планшете на линии. Отметка «Готово» сразу приходит на планшет официанта — без беготни на раздачу и криков через окно выдачи.</p>
     </div>
     <div class="rv-scale" style="--d:.15s;margin-top:64px;max-width:980px;margin-inline:auto">
-      <div class="monitor" role="region" aria-label="Пример кухонного экрана"><div class="scr ui">
+      <div class="monitor" data-dw="918" role="region" aria-label="Пример кухонного экрана"><div class="scr ui">
         <div class="kds-head"><b style="font-size:15px">Кухня</b><span class="ui-meta" id="kClock">12:40</span></div>
         <div class="kds" id="kds">
           <div class="kcol" id="kNew"><h4>Новый заказ <span id="cNew"></span></h4></div>
@@ -932,7 +934,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
       <p class="sub rv" style="--d:.12s">Управляющий ведёт номенклатуру и цены в браузере, видит себестоимость каждой позиции и переключается между точками сети.</p>
     </div>
     <div class="rv-scale" style="--d:.15s;margin:64px auto 0;max-width:1000px">
-      <div class="laptop" role="region" aria-label="Пример панели управления">
+      <div class="laptop" data-dw="937" role="region" aria-label="Пример панели управления">
         <div class="lid"><div class="scr ui"><div class="adm">
           <div class="adm-side" id="admSide"></div>
           <div class="adm-main" id="admMain"></div>
@@ -966,7 +968,7 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
     </div>
     <div class="split" style="margin-top:56px">
       <div class="rv-scale" style="--d:.1s;display:flex;justify-content:center">
-        <div class="phone" style="width:min(100%,320px)" aria-hidden="true"><div class="notch"></div><div class="scr ui" style="background:var(--gray)">
+        <div class="phone" data-dw="286" style="width:min(100%,320px)" aria-hidden="true"><div class="notch"></div><div class="scr ui" style="background:var(--gray)">
           <div style="padding:44px 14px 14px;display:flex;flex-direction:column;gap:10px">
             <div class="mk-hero ph-plov"></div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:15px">Плов</b><span class="tag">Хит</span></div>
@@ -1076,12 +1078,33 @@ footer{background:var(--gray);padding-block:56px 32px;font-size:14px;color:var(-
 </div>
 
 <script>
+/* v0.5.4: устройства в настоящих пропорциях (телефон 9:19.5, планшет/ноутбук 16:10, монитор 16:9) */
+(function () {
+  var R = { phone: 9 / 19.5, tablet: 16 / 10, laptop: 16 / 10, monitor: 16 / 9 };
+  document.querySelectorAll('[data-dw]').forEach(function (dev) {
+    var type = ['phone', 'tablet', 'laptop', 'monitor'].filter(function (c) { return dev.classList.contains(c); })[0];
+    var scr = dev.querySelector('.scr'); if (!type || !scr) return;
+    var W = +dev.getAttribute('data-dw'), H = Math.round(W / R[type]);
+    var fit = document.createElement('div'); fit.className = 'dfit'; fit.style.aspectRatio = W + ' / ' + H;
+    scr.parentNode.insertBefore(fit, scr); fit.appendChild(scr);
+    scr.style.width = W + 'px'; scr.style.height = H + 'px';
+    fit.setAttribute('data-w', W);
+  });
+  var ro = 'ResizeObserver' in window ? new ResizeObserver(function (es) { es.forEach(function (e) { scale(e.target); }); }) : null;
+  function scale(fit) { var s = fit.firstElementChild, w = fit.clientWidth; if (s && w) s.style.transform = 'scale(' + (w / +fit.getAttribute('data-w')) + ')'; }
+  function all() { document.querySelectorAll('.dfit').forEach(function (f) { if (ro && !f._ro) { ro.observe(f); f._ro = 1; } scale(f); }); }
+  window.fitDevices = all;
+  all();
+  document.addEventListener('DOMContentLoaded', all); window.addEventListener('load', all); window.addEventListener('resize', all);
+})();
+</script>
+<script>
 /* ════════════════════════════════════════════════════════════════════════
    НАСТРОЙКИ. Секретов здесь нет: ключ Supabase — публичный anon-ключ,
    доступ к данным ограничивается политиками RLS на сервере.
    ════════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  version: '0.5.2',
+  version: '0.5.4',
   adminUrl: 'https://menu.alacarte.uz/admin',
   supabaseUrl: 'https://uobzoecvbwjwxqerwltl.supabase.co',
   supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVvYnpvZWN2Yndqd3hxZXJ3bHRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2NTY4MjYsImV4cCI6MjA5MDIzMjgyNn0.mhg7OX4d9cF68umseICRmQQdgMboTaE1YUwCrO83tOw',

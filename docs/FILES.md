@@ -1,5 +1,5 @@
 # Файлы
-> Проект: **À la Carte — лендинг (alacarte.uz)** · репозиторий chefstock/alacarte-landing · версия 0.5.2
+> Проект: **À la Carte — лендинг (alacarte.uz)** · репозиторий chefstock/alacarte-landing · версия 0.5.4
 
 | Файл | Назначение |
 |---|---|
